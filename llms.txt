@@ -1,0 +1,21 @@
+# Meme Coin Wall (memecoin.top)
+
+> A 600-tile (30×20) retro Windows 95-style interactive advertising wall for meme coins, Solana tokens, crypto tools, and sponsors. Join adjacent tiles into rectangular blocks and pay in SOL.
+
+## Core Facts
+- **Website**: https://memecoin.top/
+- **Grid Size**: 600 tiles (30 columns × 20 rows, coordinates A1 through T30)
+- **Pricing**: 0.10 SOL per tile at the outer edges, scaling smoothly up to 0.15 SOL per tile at the center
+- **Image Requirement**: WebP format (`.webp`), exactly 200 × 200 pixels per tile (e.g., 2×2 block = 400 × 400 px)
+- **How to Buy**: Select open tiles on the grid, click "Buy block", fill project name, optional ticker/coin ID, HTTPS link, and WebP file, then copy the generated request message and send it with your image via Discord or email
+- **Privacy & Security**: Zero wallet connection on the website, zero cookies, zero browser storage, zero analytics scripts
+- **Creator**: ShackHolmes (Bangalore, India)
+- **Contact**: rohansharvesh@gmail.com | Discord: https://discord.com/users/1105137628937994332
+
+## In-Page Sections
+- [The Wall](https://memecoin.top/): Interactive 600-tile grid
+- [How to buy](https://memecoin.top/#how): Step-by-step ordering guide
+- [Prices and rules](https://memecoin.top/#rules): SOL pricing table and content rules
+- [FAQ](https://memecoin.top/#faq): Frequently asked questions
+- [About and contact](https://memecoin.top/#about): Creator info, email, and Discord
+- [Full LLM Knowledge Base](https://memecoin.top/llms-full.txt): Complete specifications, pricing rules, and FAQ

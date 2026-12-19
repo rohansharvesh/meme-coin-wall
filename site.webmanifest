@@ -1,0 +1,24 @@
+{
+  "name": "Meme Coin Wall",
+  "short_name": "MemeCoinWall",
+  "description": "600 interactive tiles for meme coins, crypto tools and sponsors on a retro 30x20 grid. Join tiles into blocks and pay in SOL.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#008080",
+  "theme_color": "#008080",
+  "icons": [
+    {
+      "src": "/img/coin.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

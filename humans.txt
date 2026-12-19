@@ -1,0 +1,11 @@
+/* TEAM */
+Creator & Developer: ShackHolmes
+Location: Bangalore, India
+Site: https://memecoin.top
+Email: rohansharvesh@gmail.com
+Discord: https://discord.com/users/1105137628937994332
+
+/* SITE */
+Last update: 2026-12-16
+Standards: HTML5, CSS3, ES6+, JSON-LD, Open Graph, RSS 2.0, Sitemap XML, llms.txt
+Software: Static HTML/CSS/JS + Python Markdown Blog Generator
