@@ -57,7 +57,7 @@ for (const s of SALES) {
   }
   if (s.color) node.style.background = s.color;
   if (s.image && !s.hold) {
-    const img = el("img"); img.alt = ""; img.src = "img/" + s.image;
+    const img = el("img"); img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.src = "img/" + s.image;
     img.onerror = () => { img.replaceWith(text); console.warn("Missing image: img/" + s.image); };
     node.append(img);
   } else node.append(text);
@@ -95,32 +95,26 @@ function select(b) {
   $("buy").hidden = $("clear").hidden = !b;
   $("power").hidden = !off;
   $("info").textContent = off ? "Wall is off. Press Power on to restart."
-    : b ? `${label(b)}, ${on.size} tile${on.size > 1 ? "s" : ""}, ${money(boxCost(b))} SOL`
+    : b ? `${label(b)}, ${money(boxCost(b))} SOL`
     : `${Object.keys(opens).length} of ${GRID.rows * GRID.cols} tiles open. Tap one to start.`;
 }
 function choose(r, c) {
   if (off) return;
-  let next = [r, c, r, c];
-  if (sel) {
-    const [r1, c1, r2, c2] = sel;
-    if (r >= r1 && r <= r2 && c >= c1 && c <= c2) return select(null);
-    next = [Math.min(r1, r), Math.min(c1, c), Math.max(r2, r), Math.max(c2, c)];
-  }
-  if (cells(next).some(x => taken.has(x))) return $("info").textContent = "That block covers a taken tile. Try another corner.";
-  select(next);
+  if (taken.has(id(r, c))) return;
+  if (sel && sel[0] === r && sel[1] === c) return select(null);
+  select([r, c, r, c]);
 }
 select(null);
 $("clear").onclick = () => select(null);
 $("buy").onclick = () => {
   if (!sel || off) return;
-  const block = [...sel], [r1, c1, r2, c2] = block;
-  order(label(block), cells(block).length, money(boxCost(block)), c2 - c1 + 1, r2 - r1 + 1);
+  order(label(sel), money(boxCost(sel)));
 };
-function order(at, count, price, blockWidth, blockHeight) {
-  const pixelWidth = blockWidth * 200, pixelHeight = blockHeight * 200;
+function order(at, price) {
+  const pixelWidth = 500, pixelHeight = 500;
   const form = document.createElement("form");
   form.className = "order-form";
-  const summary = el("p", `${at} · ${blockWidth} × ${blockHeight} tiles · ${count} tiles · ${price} SOL`, "order-summary");
+  const summary = el("p", `${at} · ${price} SOL`, "order-summary");
   const projectInput = el("input");
   projectInput.id = "orderProject"; projectInput.type = "text"; projectInput.required = true;
   projectInput.maxLength = 80; projectInput.autocomplete = "organization";
@@ -274,7 +268,7 @@ function order(at, count, price, blockWidth, blockHeight) {
       `Request for ${at} on Meme Coin Wall (memecoin.top).`,
       `Project / token name: ${projectInput.value.trim()}`,
       `Ticker / coin ID: ${coinInput.value.trim() || "Not provided"}`,
-      `Block: ${blockWidth} × ${blockHeight} tiles (${count} total)`,
+      `Tile: ${at}`,
       `Price: ${price} SOL`,
       `Image: ${file.name} (WebP, ${pixelWidth} × ${pixelHeight} px; attach separately)`,
       `Website: ${destination.href}`,
@@ -291,7 +285,7 @@ function order(at, count, price, blockWidth, blockHeight) {
       try { await navigator.clipboard.writeText(area.value); copy.textContent = "Copied"; }
       catch { area.focus(); area.select(); copy.textContent = "Selected, now copy it"; }
     };
-    const email = link("Email", `mailto:rohansharvesh@gmail.com?subject=${encodeURIComponent("Tiles " + at)}&body=${encodeURIComponent(message)}`);
+    const email = link("Email", `mailto:rohansharvesh@gmail.com?subject=${encodeURIComponent("Tile " + at)}&body=${encodeURIComponent(message)}`);
     const finalNote = el("p", "", "priority-note");
     finalNote.append(el("strong", "Important: attach the image yourself when sending."));
     finalNote.append(document.createElement("br"), el("small", "Priority by time received."));
@@ -303,12 +297,9 @@ function order(at, count, price, blockWidth, blockHeight) {
 }
 card.onclick = e => { if (e.target === card) card.close(); };
 
-for (const [name, w, h] of [["Single", 1, 1], ["Square", 2, 2], ["Banner", 4, 2], ["Big block", 5, 5]]) {
-  const tr = el("tr");
-  const lo = w * h * PRICE, hi = w * h * CENTER_PRICE;
-  [name, `${w} × ${h}`, `${money(lo)}–${money(hi)} SOL`, `${w * 200} × ${h * 200}`].forEach(v => tr.append(el("td", v)));
-  $("priceRows").append(tr);
-}
+const priceRow = el("tr");
+["Single tile", "1", `${money(PRICE)}–${money(CENTER_PRICE)} SOL`, "500 × 500"].forEach(v => priceRow.append(el("td", v)));
+$("priceRows").append(priceRow);
 
 /* sale mistakes show on screen only while you test locally */
 problems.forEach(p => console.warn(p));
@@ -363,35 +354,19 @@ $("power").onclick = () => setPower(true);
 $("splash").onclick = e => { e.currentTarget.remove(); if (!off) power("boot", 0); };
 power("boot", 1200);
 
-/* zoom: phones open zoomed in; desktop gets buttons, Ctrl+wheel and drag-to-pan */
-const view = $("view"), sheet = $("sheet"), hint = $("hint"), lens = document.querySelector(".lens");
+/* Phones open zoomed in; pinch, Ctrl+wheel and drag-to-pan remain available. */
+const view = $("view"), sheet = $("sheet"), lens = document.querySelector(".lens");
 const narrow = matchMedia("(max-width: 900px)"), phone = matchMedia("(max-width: 600px)");
-const MIN_ZOOM = 1, MAX_ZOOM = 3, PHONE_ZOOM = 2.2, ZOOM_STEPS = [1, 1.25, 1.5, 1.8, 2.2, 2.6, 3];
+const MIN_ZOOM = 1, MAX_ZOOM = 3, PHONE_ZOOM = 2.2;
 let zoom = 1, pinch = null, lastPinch = 0, drag = null, lastDrag = 0;
 function setZoom(z, fx = .5, fy = .5) {
   zoom = Math.round(Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z)) * 1000) / 1000;
   sheet.style.width = zoom * 100 + "%";
   view.scrollLeft = fx * sheet.offsetWidth - view.clientWidth / 2;
   view.scrollTop = fy * sheet.offsetHeight - view.clientHeight / 2;
-  const fit = zoom <= 1.001;
-  $("wide").setAttribute("aria-pressed", String(fit));
-  $("near").setAttribute("aria-pressed", String(!fit));
-  $("near").disabled = zoom >= MAX_ZOOM - .001;
-  $("far").disabled = fit;
-  $("zoomPct").textContent = Math.round(zoom * 100) + "%";
-  lens.classList.toggle("zoomed", !fit);
-  hint.textContent = narrow.matches
-    ? (fit ? "Tap the wall to zoom" : "Drag to pan · pinch to zoom")
-    : (fit ? "Ctrl + scroll to zoom" : "Drag to pan · Ctrl + scroll to zoom");
+  lens.classList.toggle("zoomed", zoom > 1.001);
 }
 const defaultZoom = () => phone.matches ? PHONE_ZOOM : 1;
-const center = () => {
-  const w = sheet.offsetWidth || 1, h = sheet.offsetHeight || 1;
-  return [(view.scrollLeft + view.clientWidth / 2) / w, (view.scrollTop + view.clientHeight / 2) / h];
-};
-$("wide").onclick = () => setZoom(1, .5, .5);
-$("near").onclick = () => { const [fx, fy] = center(); setZoom(ZOOM_STEPS.find(s => s > zoom + .01) ?? MAX_ZOOM, fx, fy); };
-$("far").onclick = () => { const [fx, fy] = center(); setZoom([...ZOOM_STEPS].reverse().find(s => s < zoom - .01) ?? MIN_ZOOM, fx, fy); };
 narrow.addEventListener("change", () => setZoom(defaultZoom()));
 phone.addEventListener("change", () => { if (narrow.matches) setZoom(defaultZoom()); });
 

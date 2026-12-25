@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meme Coin Wall — 600-Tile Solana Meme Coin &amp; Crypto Ad Grid</title>
-<meta name="description" content="600 interactive tiles for meme coins, crypto tools and sponsors on a retro 30×20 grid. Join tiles into bigger blocks and pay in SOL (0.10–0.15 SOL per tile).">
+<meta name="description" content="600 interactive tiles for meme coins, crypto tools and sponsors on a retro 30×20 grid. Select and request one tile at a time for 0.10–0.15 SOL.">
 <meta name="keywords" content="meme coin wall, memecoin.top, solana meme coin advertising, crypto pixel wall, million dollar homepage solana, buy meme coin ad tiles, webp crypto banner">
 <meta name="author" content="ShackHolmes">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -17,19 +17,20 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://memecoin.top/">
 <meta property="og:title" content="Meme Coin Wall — 600-Tile Solana Meme Coin &amp; Crypto Ad Grid">
-<meta property="og:description" content="600 interactive tiles for meme coins, crypto tools and sponsors on a retro 30×20 grid. Join tiles into bigger blocks and pay in SOL.">
+<meta property="og:description" content="600 interactive tiles for meme coins, crypto tools and sponsors on a retro 30×20 grid. Request one tile at a time and pay in SOL.">
 <meta property="og:image" content="https://memecoin.top/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Meme Coin Wall — 600-tile Windows 95 style Solana meme coin advertising grid at memecoin.top">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Meme Coin Wall — 600-Tile Solana Meme Coin &amp; Crypto Ad Grid">
-<meta name="twitter:description" content="600 interactive tiles for meme coins, crypto tools and sponsors. Join tiles into bigger blocks and pay in SOL.">
+<meta name="twitter:description" content="600 interactive tiles for meme coins, crypto tools and sponsors. Request one tile at a time and pay in SOL.">
 <meta name="twitter:image" content="https://memecoin.top/img/og-image.png">
 <meta name="twitter:image:alt" content="Meme Coin Wall — 600-tile retro Solana meme coin advertising grid">
 <link rel="icon" href="img/coin.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="xmas.css">
+<link rel="stylesheet" href="tile-magnifier.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,7 +51,7 @@
       "name": "Meme Coin Wall — 600-Tile Solana Meme Coin & Crypto Ad Grid",
       "isPartOf": { "@id": "https://memecoin.top/#website" },
       "about": { "@id": "https://memecoin.top/#service" },
-      "description": "600 interactive tiles (30x20 grid) for meme coins, crypto tools, and sponsors. Join adjacent tiles into rectangular blocks and pay in SOL (0.10 to 0.15 SOL per tile).",
+      "description": "600 interactive tiles (30x20 grid) for meme coins, crypto tools, and sponsors. Select one open tile per request and pay 0.10 to 0.15 SOL.",
       "inLanguage": "en"
     },
     {
@@ -73,7 +74,7 @@
       "serviceType": "Digital Advertising Grid Placement",
       "provider": { "@id": "https://memecoin.top/#person" },
       "url": "https://memecoin.top/",
-      "description": "Permanent-style visual tile advertising on a 600-tile (30x20) grid for meme coins, crypto tools, and Web3 sponsors. Each tile is 200x200 pixels in WebP format.",
+      "description": "Permanent-style visual tile advertising on a 600-tile (30x20) grid for meme coins, crypto tools, and Web3 sponsors. Each tile is 500x500 pixels in WebP format.",
       "offers": {
         "@type": "AggregateOffer",
         "priceCurrency": "SOL",
@@ -92,7 +93,7 @@
           "name": "What is Meme Coin Wall (memecoin.top)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Meme Coin Wall is a 600-tile (30 columns by 20 rows) retro Windows 95-styled interactive advertising wall for meme coins, crypto tools, and sponsors. Inspired by classic early-web pixel walls, projects can claim single tiles or merge adjacent tiles into larger rectangular blocks."
+            "text": "Meme Coin Wall is a 600-tile (30 columns by 20 rows) retro Windows 95-styled interactive advertising wall for meme coins, crypto tools, and sponsors. Inspired by classic early-web pixel walls, each request is for one open tile."
           }
         },
         {
@@ -105,10 +106,10 @@
         },
         {
           "@type": "Question",
-          "name": "How do I buy a tile or block?",
+          "name": "How do I buy a tile?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Select open tiles on the grid and click Buy block, enter your project name, optional ticker or coin ID, HTTPS link, and a properly sized WebP image. Copy the generated request message and send it with your WebP image attached via Discord or email (rohansharvesh@gmail.com). No wallet connection is required on the website."
+            "text": "Select one open tile on the grid and click Buy tile. Each request is for one tile. Enter your project name, optional ticker or coin ID, HTTPS link, and a 500 x 500 px WebP image. Copy the generated request message and send it with your image attached via Discord or email (rohansharvesh@gmail.com). No wallet connection is required on the website."
           }
         },
         {
@@ -116,7 +117,7 @@
           "name": "What image format and dimensions are required?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Images must be in WebP format (.webp) sized at exactly 200 x 200 pixels per tile in your selected block (for example, a 2x2 block requires a 400 x 400 px WebP image)."
+            "text": "Each single-tile request requires a WebP image (.webp) sized exactly 500 x 500 pixels."
           }
         },
         {
@@ -143,24 +144,23 @@
 <header><i class="coin"></i><h1>Meme Coin Wall</h1></header>
 <main class="board win">
   <div class="lens"><div class="frame" id="view"><div id="sheet"><div id="wall" aria-label="The wall of tiles"></div></div></div></div>
-  <div class="zoom" role="group" aria-label="Zoom"><button class="btn" id="far" aria-label="Zoom out" disabled>Zoom out</button><button class="btn" id="wide" aria-pressed="true">Fit</button><button class="btn" id="near" aria-pressed="false">Zoom in</button><span id="zoomPct" aria-hidden="true">100%</span><span id="hint">Ctrl + scroll to zoom</span></div>
-  <div class="status"><span id="info" role="status"></span><button id="buy" class="btn" hidden>Buy block</button><button id="clear" class="btn" hidden>Clear</button><button id="power" class="btn" hidden>Power on</button></div>
+  <div class="status"><span id="info" role="status"></span><button id="buy" class="btn" hidden>Buy tile</button><button id="clear" class="btn" hidden>Clear</button><button id="power" class="btn" hidden>Power on</button></div>
 </main>
 <pre id="problems" class="win" hidden></pre>
 
 <article id="how" class="page win"><div class="bar"><h2>How to buy</h2><a class="x" href="#" aria-label="Close">✕</a></div><div class="body">
-  <ol><li>Select open tiles and press Buy block.</li><li>Enter the project name, optional ticker or coin ID, HTTPS link, and correctly sized WebP image.</li><li>Create and copy the message. Attach the image yourself when sending it by Discord or email.</li><li>Priority is based on when we receive the complete request. We confirm details, then provide payment instructions.</li></ol>
+  <ol><li>Select one open tile and press Buy tile. Each request is for one tile; submit a separate request for each additional tile.</li><li>Enter the project name, optional ticker or coin ID, HTTPS link, and a 500 × 500 px WebP image.</li><li>Create and copy the message. Attach the image yourself when sending it by Discord or email.</li><li>Priority is based on when we receive the complete request. We confirm details, then provide payment instructions.</li></ol>
   <p>Only trust an address from that Discord profile or email. I won’t DM you first.</p></div></article>
 <article id="rules" class="page win"><div class="bar"><h2>Prices and rules</h2><a class="x" href="#" aria-label="Close">✕</a></div><div class="body">
-  <table><thead><tr><th>Block</th><th>Tiles</th><th>Price</th><th>Image size</th></tr></thead><tbody id="priceRows"></tbody></table>
-  <ul><li>Any rectangle of open tiles can be one block.</li><li>Use a WebP image sized at exactly 200 × 200 pixels per tile in your selected block.</li><li>Edge tiles are 0.10 SOL; the price rises toward the middle, up to 0.15 SOL at the center.</li><li>Scams, adult content and impersonation are refused or removed.</li><li>Tiles are meant to stay up for as long as the wall does.</li><li>Nothing here is financial advice. Do your own research.</li></ul></div></article>
+  <table><thead><tr><th>Purchase</th><th>Tiles</th><th>Price</th><th>Image size</th></tr></thead><tbody id="priceRows"></tbody></table>
+  <ul><li>Each request covers one open tile only. Submit a separate request for each additional tile.</li><li>Use a WebP image sized exactly 500 × 500 pixels.</li><li>Edge tiles are 0.10 SOL; the price rises toward the middle, up to 0.15 SOL at the center.</li><li>Scams, adult content and impersonation are refused or removed.</li><li>Tiles are meant to stay up for as long as the wall does.</li><li>Nothing here is financial advice. Do your own research.</li></ul></div></article>
 <article id="about" class="page win"><div class="bar"><h2>About and contact</h2><a class="x" href="#" aria-label="Close">✕</a></div><div class="body">
   <p>Hey, I’m ShackHolmes, an indie developer from Bangalore. I like building odd little things for the internet, and this is my nod to the old web. Come say hi.</p>
   <p>Email: <a href="mailto:rohansharvesh@gmail.com">rohansharvesh@gmail.com</a><br>Discord: <a href="https://discord.com/users/1105137628937994332" target="_blank" rel="noopener">ShackHolmes</a></p></div></article>
 <article id="terms" class="page win"><div class="bar"><h2>Terms of use</h2><a class="x" href="#" aria-label="Close">✕</a></div><div class="body">
   <p>These terms apply when you use Meme Coin Wall or request an advertising placement.</p>
   <ul>
-    <li>A request does not reserve a tile. A placement is agreed only after we confirm the tile block, content and price with you.</li>
+    <li>A request does not reserve a tile. A placement is agreed only after we confirm the single tile, content and price with you.</li>
     <li>Do not send payment until the details and payment address are confirmed through the contact channels listed on this site. Cryptocurrency transfers may be irreversible; never trust an unsolicited payment request.</li>
     <li>You are responsible for the content and links you submit, including having the rights and permission to use them. Fraud, impersonation, unlawful content and other prohibited material may be refused or removed.</li>
     <li>Tiles are paid advertisements, not endorsements. We do not promise traffic, sales or results. Placements are intended to remain while the wall operates, but uninterrupted service or a specific duration is not guaranteed.</li>
@@ -169,15 +169,15 @@
   <p>Questions about these terms? Contact <a href="mailto:rohansharvesh@gmail.com">rohansharvesh@gmail.com</a>.</p>
 </div></article>
 <article id="privacy" class="page win"><div class="bar"><h2>Privacy</h2><a class="x" href="#" aria-label="Close">✕</a></div><div class="body">
-  <p>The Buy block form checks the selected WebP image in your browser and creates a message for you to copy. It does not send the form fields or image from this page. This site has no account sign-up, checkout or wallet connection; its current code does not set cookies, use browser storage or send analytics requests.</p>
+  <p>The Buy tile form checks a 500 × 500 px WebP image in your browser and creates a message for you to copy. Each request is for one tile. It does not send the form fields or image from this page. This site has no account sign-up, checkout or wallet connection; its current code does not set cookies, use browser storage or send analytics requests.</p>
   <p>Like most websites, the hosting provider may receive technical information when your browser loads this site, such as your IP address and browser details. The provider's logging and retention practices depend on the hosting service.</p>
   <p>If you contact us by email or Discord, we receive the details and message you choose to send and use them to reply or manage a placement. Those services process your information under their own privacy policies. Do not send wallet recovery phrases, private keys or other sensitive information.</p>
   <p>Links to advertiser or other third-party sites are governed by those sites' privacy practices. For questions or a request about information you have sent us, email <a href="mailto:rohansharvesh@gmail.com">rohansharvesh@gmail.com</a>.</p>
 </div></article>
 <article id="faq" class="page win"><div class="bar"><h2>FAQ</h2><a class="x" href="#" aria-label="Close">✕</a></div><div class="body">
-  <p><strong>What is Meme Coin Wall?</strong><br>600 tiles (30 × 20) for meme coins, crypto tools, and sponsors. Merge any open rectangle into one block.</p>
+  <p><strong>What is Meme Coin Wall?</strong><br>600 tiles (30 × 20) for meme coins, crypto tools, and sponsors. Each request can purchase one open tile; use a separate request for each additional tile.</p>
   <p><strong>How much does a tile cost?</strong><br>0.10 SOL at the edges, up to 0.15 SOL at the center. Tap any tile to see its exact price.</p>
-  <p><strong>What image do I need?</strong><br>A WebP (<code>.webp</code>) sized at 200 × 200 px per tile (e.g., 2 × 2 = 400 × 400 px).</p>
+  <p><strong>What image do I need?</strong><br>A WebP (<code>.webp</code>) sized exactly 500 × 500 px for the single tile.</p>
   <p><strong>Do I connect a wallet?</strong><br>No. No wallet connect, no cookies, no sign-up. Send your request and WebP via <a href="#about">email or Discord</a>.</p>
 </div></article>
 
@@ -247,11 +247,14 @@
 </nav>
 <nav class="taskbar win">
   <button id="start" class="btn" aria-haspopup="true" aria-controls="menu" aria-expanded="false"><i class="coin"></i> Start</button>
+  <button id="magnify" class="btn" type="button" aria-haspopup="dialog">Magnify</button>
   <a class="btn" href="#how">Buy</a><a class="btn" href="#rules">Prices</a><a class="btn" href="#about">Contact</a>
   <button id="clock" class="tray" aria-label="Clock"></button>
 </nav>
 <script src="tiles.js"></script>
 <script src="app.js"></script>
 <script src="xmas.js"></script>
+<script src="tile-magnifier.js"></script>
+<script src="magnifier-setup.js"></script>
 </body>
 </html>

@@ -11,8 +11,8 @@ Meme Coin Wall (https://memecoin.top) is a retro Windows 95-themed 600-tile digi
 ## Grid & Coordinates
 - Dimensions: 30 columns (1–30) × 20 rows (A–T) = 600 total tiles.
 - Single tile coordinate example: `F6`.
-- Rectangular block coordinate example: `A1:D2` (4 columns × 2 rows = 8 tiles).
-- Any open rectangle of tiles can be combined into a single ad block.
+- Each purchase request is limited to one open tile (for example, `F6`).
+- Submit a separate request for each additional tile.
 
 ## Pricing in SOL
 - Outer edge tiles: **0.10 SOL** per tile.
@@ -21,19 +21,19 @@ Meme Coin Wall (https://memecoin.top) is a retro Windows 95-themed 600-tile digi
 
 ## Image & Link Specifications
 - Format: **WebP (`.webp`) only**.
-- Resolution: **200 × 200 pixels per tile**. A 1×1 tile is 200×200 px; a 3×2 block is 600×400 px.
+- Resolution: **500 × 500 pixels** for the single tile in each request.
 - Destination URL: Must be a valid `https://` link.
 - Prohibited content: Scams, adult content, unlawful material, and impersonation are refused or removed.
 
 ## Ordering & Payment Safety
 - The website does **not** connect to any crypto wallet, does **not** set cookies, and does **not** upload your form data to a server.
-- The "Buy block" modal validates your WebP dimensions locally in the browser and generates a formatted request message.
+- The "Buy tile" modal validates the 500 × 500 px WebP locally in the browser and generates a formatted request message.
 - You copy that message and send it—along with your WebP image—to rohansharvesh@gmail.com or via Discord (https://discord.com/users/1105137628937994332).
 - Priority is based on when the complete request is received. Payment instructions are only sent after confirming details through the official email or Discord listed on https://memecoin.top.
 
 ## Frequently Asked Questions
 - **What is Meme Coin Wall?** A 600-tile (30×20, A1–T30) retro Windows 95-style advertising wall for meme coins, Solana tokens, crypto tools, and sponsors.
 - **How much does a tile cost?** 0.10 SOL at outer edges, scaling smoothly up to 0.15 SOL at the center.
-- **Can I buy multiple tiles as one block?** Yes, any open rectangle of tiles can be combined into one block with one WebP image and one link.
-- **What image format and size are required?** WebP (`.webp`) at exactly 200 × 200 pixels per tile.
+- **How many tiles can I request at once?** One tile per request. Send a separate request for each additional tile.
+- **What image format and size are required?** WebP (`.webp`) at exactly 500 × 500 pixels.
 - **Do I need to connect a wallet?** No. No wallet connect, no sign-up, no cookies, and no tracking.

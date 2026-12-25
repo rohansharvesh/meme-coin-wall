@@ -46,11 +46,6 @@ h1{position:relative;margin:0;font:bold clamp(21px,6vw,30px)/32px "MS Sans Serif
 .status{display:flex;gap:3px;margin-top:3px;align-items:stretch}
 #info{flex:1;min-width:0;padding:4px 6px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;overflow-wrap:anywhere}
 #power{font-weight:bold}
-.zoom{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:11px;flex-wrap:wrap}
-.zoom .btn{padding:3px 8px}
-.zoom .btn:disabled{opacity:.45;cursor:default}
-#zoomPct{min-width:40px;padding:2px 5px;text-align:center;background:#c0c0c0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;font-variant-numeric:tabular-nums}
-#hint{color:#fff;text-shadow:1px 1px #000;margin-left:2px}
 
 /* pop-up pages */
 .page{display:none;position:fixed;z-index:5;top:50%;left:50%;transform:translate(-50%,-55%);width:min(460px,94vw);max-height:80dvh;overflow:auto}
@@ -160,8 +155,6 @@ textarea{width:100%;font:inherit;padding:6px}
 @media (max-width:900px){
   body{justify-content:safe center;padding-left:4px;padding-right:4px}
   .board{width:100%;margin:0 auto}
-  .zoom .btn{padding:6px 11px;font-size:12px}
-  #hint{color:inherit;text-shadow:none;margin-left:0}
   #view{max-height:64dvh;-webkit-overflow-scrolling:touch}
   .page{width:min(460px,96vw);max-height:86dvh}
 }
@@ -174,7 +167,6 @@ textarea{width:100%;font:inherit;padding:6px}
   h1::before{content:"";position:absolute;right:calc(100% + 10px);top:50%;width:26px;height:26px;
     transform:translateY(-50%);background:url(img/coin.svg) center/contain no-repeat}
   h1{font-size:clamp(19px,5.8vw,24px);line-height:26px}
-  .zoom{display:none}
   .status{flex-wrap:wrap}
   #info{flex:1 1 60%}
   .page{width:96vw}
@@ -187,5 +179,4 @@ textarea{width:100%;font:inherit;padding:6px}
 @media (max-width:360px){
   .taskbar .btn{padding:4px 5px}
   #start .coin{width:14px;height:14px}
-  #hint{display:none}
 }
